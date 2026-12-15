@@ -208,4 +208,4 @@ with tab_history:
             st.code(item["content"], language=None)
 
 st.divider()
-st.caption("QR Shield • Educational hackathon prototype • Never automatically opens scanned URLs.")
+
