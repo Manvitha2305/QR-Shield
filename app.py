@@ -154,7 +154,34 @@ with tab_qr:
                         st.error("No readable QR code was detected. Try a clearer, well-lit image.")
         except Exception as exc:
             st.error(f"Could not read this image: {exc}")
+    st.divider()
+    st.markdown("### 📷 Scan QR using Camera")
 
+    camera_photo = st.camera_input(
+        "Take a picture of the QR code",
+        key="qr_camera"
+    )
+
+    if camera_photo is not None:
+        try:
+            camera_image = Image.open(camera_photo).convert("RGB")
+
+            st.image(
+                camera_image,
+                caption="Captured QR Code",
+                use_container_width=True
+            )
+
+            if st.button("🔍 Scan Captured QR", key="camera_scan"):
+                decoded = decode_qr(camera_image)
+
+                if decoded:
+                    show_analysis(decoded)
+                else:
+                    st.error("No QR code detected. Try again.")
+
+        except Exception as exc:
+            st.error(f"Camera error: {exc}")
 with tab_manual:
     st.markdown("### Enter a URL manually")
     manual_url = st.text_input("URL", placeholder="https://example.com")
